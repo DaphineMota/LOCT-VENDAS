@@ -859,3 +859,743 @@ footer {
     object-fit: contain;
     object-position: center;
 }
+
+/* =====================================
+   LOCT STORE — MENU LATERAL DE COMPRAS
+===================================== */
+
+.menu-compras {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: min(340px, 85vw);
+  height: 100vh;
+  height: 100dvh;
+  background: #111113;
+  border-right: 1px solid #303035;
+  z-index: 1000;
+
+  padding: 28px 22px;
+  box-sizing: border-box;
+
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+
+  overflow-y: auto;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.menu-compras.aberto {
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.menu-compras-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 36px;
+}
+
+.menu-compras-topo strong {
+  color: #ffffff;
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+
+#fechar-menu-compras {
+  background: transparent;
+  border: 0;
+  color: #ffffff;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.menu-compras nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-compras nav a {
+  color: #b7b7bd;
+  text-decoration: none;
+  padding: 15px 12px;
+  border-radius: 9px;
+  font-size: 14px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.menu-compras nav a:hover,
+.menu-compras nav a:focus-visible {
+  color: #ffffff;
+  background: #27272c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-compras {
+    transition: none;
+  }
+}
+
+
+/* =====================================
+   LOCT STORE — CABEÇALHO E MENU ☰
+===================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+  background: #ffffff;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* deixa a logo mais perto das barrinhas */
+.logo {
+  margin-left: 0;
+  margin-right: 0;
+  white-space: nowrap;
+}
+
+/* empurra o menu principal e os ícones para a direita */
+.desktop-nav {
+  margin-left: 48px;
+}
+
+.header-actions {
+  margin-left: auto;
+}
+
+/* botão hamburguer */
+#menu-toggle {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 42px;
+  height: 42px;
+
+  margin-right: 0;
+  padding: 0;
+
+  background: transparent;
+  color: #111111;
+  border: none;
+  border-radius: 9px;
+
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+
+  position: relative;
+  z-index: 1301;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+/* quando o menu lateral estiver aberto */
+#menu-toggle.menu-ativo {
+  background: #111111;
+  color: #ffffff;
+}
+
+#menu-toggle:focus-visible {
+  outline: 2px solid #777777;
+  outline-offset: 3px;
+}
+
+/* barra lateral preta SOBREPÕE o cabeçalho branco */
+.menu-compras {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+
+  z-index: 1300;
+  padding-top: 92px;
+}
+
+/* mobile nav antigo não precisa aparecer */
+.mobile-nav {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    gap: 8px;
+  }
+
+  .desktop-nav {
+    margin-left: 20px;
+  }
+
+  #menu-toggle {
+    width: 38px;
+    height: 38px;
+    font-size: 23px;
+  }
+}
+
+/* =====================================
+   LOCT STORE — AJUSTE FINAL DO CABEÇALHO
+===================================== */
+
+/* Cabeçalho sempre acima do painel */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1400;
+  background: #ffffff;
+}
+
+/* Mantém a logo próxima das barrinhas */
+.site-header .logo {
+  margin-left: 0;
+  margin-right: 0;
+  white-space: nowrap;
+}
+
+/* Centraliza a navegação */
+.site-header .desktop-nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ícones de busca e sacola à direita */
+.site-header .header-actions {
+  margin-left: auto;
+}
+
+/* Menu lateral abaixo do botão e do cabeçalho */
+.menu-compras {
+  z-index: 1300;
+}
+
+/* Quando o menu está aberto, a parte esquerda
+   do cabeçalho fica preta */
+.site-header:has(#menu-toggle.menu-ativo) {
+  background: linear-gradient(
+    to right,
+    #111113 0,
+    #111113 min(340px, 85vw),
+    #ffffff min(340px, 85vw),
+    #ffffff 100%
+  );
+}
+
+/* Barrinhas brancas sobre fundo preto */
+#menu-toggle.menu-ativo {
+  background: transparent;
+  color: #ffffff;
+  z-index: 1401;
+}
+
+/* Logo branca enquanto o menu está aberto */
+.site-header:has(#menu-toggle.menu-ativo) .logo {
+  color: #ffffff;
+}
+
+.site-header:has(#menu-toggle.menu-ativo) .logo * {
+  color: #ffffff;
+}
+
+/* Navegação centralizada com o menu aberto */
+.site-header:has(#menu-toggle.menu-ativo) .desktop-nav {
+  left: 50%;
+  transform: translateX(-50%);
+  margin-left: 0;
+}
+
+/* Em telas menores, a navegação completa
+   fica disponível pelo menu lateral */
+@media (max-width: 1100px) {
+  .site-header:has(#menu-toggle.menu-ativo) .desktop-nav {
+    display: none;
+  }
+}
+
+
+/* =====================================
+   LOCT STORE — PAINEL LATERAL INTEGRADO
+===================================== */
+
+/* Cabeçalho branco por padrão */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1400;
+  background: #ffffff;
+  isolation: isolate;
+}
+
+/* Faixa preta animada dentro do cabeçalho */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+
+  width: min(340px, 85vw);
+  background: #111113;
+
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* A faixa desliza quando o menu abre */
+.site-header:has(#menu-toggle.menu-ativo)::before {
+  transform: translateX(0);
+}
+
+/* Remove o fundo em degradê anterior */
+.site-header:has(#menu-toggle.menu-ativo) {
+  background: #ffffff;
+}
+
+/* Menu lateral usa a mesma animação */
+.menu-compras {
+  width: min(340px, 85vw);
+  background: #111113;
+
+  transform: translateX(-100%);
+  transition:
+    transform 0.3s ease,
+    visibility 0.3s;
+
+  z-index: 1300;
+}
+
+.menu-compras.aberto {
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Botão sempre visível */
+#menu-toggle {
+  position: relative;
+  z-index: 1401;
+  color: #111111;
+}
+
+/* Botão branco quando o painel abre */
+#menu-toggle.menu-ativo {
+  background: transparent;
+  color: #ffffff;
+}
+
+/* Logo branca na parte preta */
+.site-header:has(#menu-toggle.menu-ativo) .logo,
+.site-header:has(#menu-toggle.menu-ativo) .logo * {
+  color: #ffffff;
+}
+
+/* Mantém os links sobre a área branca */
+.site-header .desktop-nav {
+  z-index: 1;
+}
+
+/* Acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+  .site-header::before,
+  .menu-compras {
+    transition: none;
+  }
+}
+
+
+/* =====================================
+   LOCT STORE — CORREÇÃO DOS FILTROS
+===================================== */
+
+/* Botões do painel lateral */
+#menu-compras .menu-filtros {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+}
+
+#menu-compras .menu-filtros button {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 13px 14px;
+  margin: 0;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  background: #1b1b1f;
+  color: #f4f4f5;
+
+  border: 1px solid #38383e;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+
+  cursor: pointer;
+}
+
+#menu-compras .menu-filtros button:hover,
+#menu-compras .menu-filtros button:focus-visible {
+  background: #303035;
+  border-color: #777780;
+  color: #ffffff;
+}
+
+#menu-compras .menu-filtros button.ativo {
+  background: #38383e;
+  border-color: #c0c0c0;
+  color: #ffffff;
+}
+
+/* =====================================
+   ROLAGEM INVISÍVEL DO MENU LATERAL
+===================================== */
+
+#menu-compras {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+#menu-compras::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* =====================================
+   LOCT STORE — TÍTULOS DO MENU LATERAL
+===================================== */
+
+#menu-compras .menu-grupo h3 {
+  color: #D4D4D8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+
+/* =====================================
+   LOCT STORE — FILTROS COM CHECKBOXES
+===================================== */
+
+/* Organização geral */
+#menu-compras .menu-filtros {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24px;
+  width: 100%;
+}
+
+/* Remove as caixas brancas padrão */
+#menu-compras .filtro-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+
+  border: none;
+}
+
+/* Títulos dos grupos */
+#menu-compras .filtro-grupo legend {
+  width: 100%;
+  padding: 0 0 15px;
+  margin-bottom: 4px;
+
+  color: #d4d4d8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+/* Cada opção em sua própria linha */
+#menu-compras .filtro-grupo label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 6px 0;
+  margin: 0;
+
+  color: #f4f4f5;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  cursor: pointer;
+}
+
+/* Caixinhas personalizadas */
+#menu-compras .filtro-grupo input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+
+  margin: 1px 0 0;
+  padding: 0;
+
+  background: #18181c;
+  border: 1px solid #92929b;
+  border-radius: 4px;
+
+  cursor: pointer;
+}
+
+/* Checkbox selecionado */
+#menu-compras .filtro-grupo input[type="checkbox"]:checked {
+  background: #f4f4f5;
+  border-color: #f4f4f5;
+}
+
+/* Símbolo de seleção */
+#menu-compras .filtro-grupo input[type="checkbox"]:checked::after {
+  content: "✓";
+  display: block;
+
+  color: #111113;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 15px;
+  text-align: center;
+}
+
+/* Acessibilidade pelo teclado */
+#menu-compras .filtro-grupo input[type="checkbox"]:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* Botão para limpar os filtros */
+#menu-compras #limpar-filtros-menu {
+  display: block;
+  width: 100%;
+
+  padding: 14px;
+  margin-top: 4px;
+
+  background: #27272c;
+  border: 1px solid #45454c;
+  border-radius: 10px;
+
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+#menu-compras #limpar-filtros-menu:hover {
+  background: #38383e;
+}
+
+
+/* LOCT STORE — BOTÕES LIMPAR EM FORMATO DE CÁPSULA */
+
+#menu-compras .filtro-grupo legend .limpar-grupo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: auto;
+  min-height: 27px;
+  margin-left: 10px;
+  padding: 5px 12px;
+
+  background: #111113;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+
+  cursor: pointer;
+  vertical-align: middle;
+  transition: background 0.2s ease;
+}
+
+#menu-compras .filtro-grupo legend .limpar-grupo:hover {
+  background: #27272c;
+}
+
+#menu-compras .filtro-grupo legend .limpar-grupo:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* LOCT STORE — BOTÃO APLICAR FILTROS */
+
+#menu-compras #aplicar-filtros-menu {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 15px;
+
+  background: #ffffff;
+  color: #111113;
+
+  border: 1px solid #ffffff;
+  border-radius: 12px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+#menu-compras #aplicar-filtros-menu:hover {
+  background: #d4d4d8;
+}
+
+#menu-compras #aplicar-filtros-menu:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* Esconde o botão Limpar quando não há seleção */
+#menu-compras .limpar-grupo[hidden] {
+  display: none !important;
+}
+
+
+/* =====================================
+   LOCT STORE — ANIMAÇÕES DOS BOTÕES
+===================================== */
+
+/* Aparição suave dos botões Limpar */
+#menu-compras .limpar-grupo:not([hidden]) {
+  animation: aparecerLimpar 0.22s ease-out;
+}
+
+@keyframes aparecerLimpar {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Interações dos botões Limpar */
+#menu-compras .limpar-grupo {
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+#menu-compras .limpar-grupo:hover {
+  background: #27272c;
+  transform: translateY(-2px);
+}
+
+#menu-compras .limpar-grupo:active {
+  transform: scale(0.94);
+}
+
+/* Botão Filtrar */
+#menu-compras #aplicar-filtros-menu {
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#menu-compras #aplicar-filtros-menu:hover {
+  background: #e4e4e7;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px rgba(255, 255, 255, 0.12);
+}
+
+#menu-compras #aplicar-filtros-menu:active {
+  transform: scale(0.97);
+}
+
+/* Respeita a preferência por menos animações */
+@media (prefers-reduced-motion: reduce) {
+  #menu-compras .limpar-grupo,
+  #menu-compras #aplicar-filtros-menu {
+    animation: none;
+    transition: none;
+  }
+}
+
+
+/* =====================================
+   LOCT STORE — ANIMAÇÃO DE DESAPARECIMENTO
+===================================== */
+
+#menu-compras .limpar-grupo.saindo {
+  animation: desaparecerLimpar 0.22s ease-in forwards;
+  pointer-events: none;
+}
+
+@keyframes desaparecerLimpar {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #menu-compras .limpar-grupo.saindo {
+    animation: none;
+  }
+}
+

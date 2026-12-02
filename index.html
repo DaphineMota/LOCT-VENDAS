@@ -4,24 +4,26 @@
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1" name="viewport"/>
   <meta content="#090909" name="theme-color"/>
-  <meta content="LOCT: seguran&ccedil;a e design em acess&oacute;rios para o dia a dia. Conhe&ccedil;a as cole&ccedil;&otilde;es e os modelos em desenvolvimento." name="description"/>
+  <meta content="LOCT: segurança e design em acessórios para o dia a dia. Conheça as coleções e os modelos em desenvolvimento." name="description"/>
   <title>
-   LOCT. | Loja oficial &mdash; conceito
+   LOCT. | Loja oficial — conceito
   </title>
   <link href="style.css" rel="stylesheet"/>
   <script defer="" src="app.js">
   </script>
  </head>
  <body>
-  <div class="announcement">
-   LOCT STORE
-   <span>
-    &middot;
-   </span>
-   Pr&eacute;via da loja &mdash; produtos em desenvolvimento
-  </div>
   <header class="site-header">
-   <a aria-label="LOCT in&iacute;cio" class="logo" href="#inicio">
+    <button
+  type="button"
+  id="menu-toggle"
+  aria-label="Abrir menu de compras"
+  aria-controls="menu-compras"
+  aria-expanded="false"
+>
+  ☰
+</button>
+   <a aria-label="LOCT início" class="logo" href="#inicio">
     <span class="star">
      ✦
     </span>
@@ -30,7 +32,7 @@
      .
     </span>
    </a>
-   <nav aria-label="Navega&ccedil;&atilde;o" class="desktop-nav">
+   <nav aria-label="Navegação" class="desktop-nav">
     <a href="#loja">
      Comprar
     </a>
@@ -44,20 +46,16 @@
      Tecnologia
     </a>
    </nav>
-   <div class="header-actions">
-    <button aria-label="Buscar produtos" id="search-toggle" title="Buscar">
-     &telrec;
-    </button>
-    <button aria-label="Abrir sacola" id="bag-toggle" title="Sacola">
-     ♧
-     <span id="bag-count">
-      0
-     </span>
-    </button>
-    <button aria-expanded="false" aria-label="Abrir menu" id="menu-toggle">
-     ☰
-    </button>
-   </div>
+ <div class="header-actions">
+  <button aria-label="Buscar produtos" id="search-toggle" title="Buscar">
+    ⌕
+  </button>
+
+  <button aria-label="Abrir sacola" id="bag-toggle" title="Sacola">
+    ♧
+    <span id="bag-count">0</span>
+  </button>
+</div>
   </header>
   <div class="mobile-nav" id="mobile-nav">
    <a href="#loja">
@@ -77,7 +75,7 @@
    <label for="search-input">
     Encontre seu LOCT
    </label>
-   <input id="search-input" placeholder="Buscar por modelo, cor ou cole&ccedil;&atilde;o&hellip;" type="search"/>
+   <input id="search-input" placeholder="Buscar por modelo, cor ou coleção…" type="search"/>
    <button aria-label="Fechar busca" id="search-close">
     ✕
    </button>
@@ -86,34 +84,191 @@
    <section class="hero">
     <div class="hero-copy">
      <span class="eyebrow">
-      NOVA ERA DA SEGURAN&Ccedil;A PESSOAL
+      NOVA ERA DA SEGURANÇA PESSOAL
      </span>
      <h1>
-      Prote&ccedil;&atilde;o com
+      Proteção com
       <br/>
       <i>
        identidade.
       </i>
      </h1>
      <p>
-      Um detalhe no seu estilo. Uma conex&atilde;o com quem importa.
+      Um detalhe no seu estilo. Uma conexão com quem importa.
      </p>
-     <div class="hero-buttons">
-      <a class="button button-white" href="#loja">
-       Explorar produtos &nearrow;
-      </a>
-      <a class="button button-outline" href="#marca">
-       Conhe&ccedil;a as cole&ccedil;&otilde;es
-      </a>
-     </div>
+   <div class="hero-buttons">
+  <a class="button button-white" href="#loja" id="abrir-loja">
+    Ir às compras ↗
+  </a>
+  <a class="button button-outline" href="#marca">
+    Conheça as coleções
+  </a>
+</div>
      <span class="micro">
-      DESIGN LOCT &middot; TECNOLOGIA EM DESENVOLVIMENTO
+      DESIGN LOCT · TECNOLOGIA EM DESENVOLVIMENTO
      </span>
     </div>
     <div class="hero-art">
      <img alt="Chaveiros minimalistas LOCT em preto, branco e grafite" src="assets/colecao.webp"/>
     </div>
    </section>
+   <section class="technology" id="tecnologia">
+    <div class="technology-inner">
+     <div>
+      <span class="eyebrow">
+       TECNOLOGIA LOCT
+      </span>
+      <h2>
+       Independência,
+       <br/>
+       controle e segurança.
+      </h2>
+     </div>
+     <div>
+      <p>
+       O LOCT combina um módulo físico de emergência com um software de localização em tempo real, compartilhada com pessoas de confiança. O objetivo é conectar a pessoa à sua rede de confiança para compartilhar sua localização e emitir pedidos de ajuda de forma prática e discreta.
+      </p>
+      <p class="tech-note">
+       A plataforma web de alertas já possui um protótipo funcional. A integração com o módulo físico, o GPS em tempo real e as notificações em segundo plano ainda estão em desenvolvimento e testes.
+      </p>
+     </div>
+    </div>
+   </section>
+
+
+<!-- Menu lateral de compras -->
+<aside
+  id="menu-compras"
+  class="menu-compras"
+  aria-label="Navegação de produtos"
+  aria-hidden="true"
+>
+  <div class="menu-compras-topo">
+    <strong>Filtros</strong>
+  </div>
+  
+<div class="menu-filtros" aria-label="Filtros de produtos">
+
+  <fieldset class="filtro-grupo">
+    <legend>
+  <span>LINHA</span>
+  <button
+    type="button"
+    class="limpar-grupo"
+    data-limpar-grupo="linha"
+    aria-label="Limpar filtro de linha"
+  >
+    Limpar ×
+  </button>
+</legend>
+
+    <label>
+      <input type="checkbox" name="linha" value="basic">
+      LOCT Basic
+    </label>
+
+    <label>
+      <input type="checkbox" name="linha" value="prime">
+      LOCT Prime — Em breve
+    </label>
+
+    <label>
+      <input type="checkbox" name="linha" value="gov">
+      LOCT GOV — Em breve
+    </label>
+  </fieldset>
+
+  <fieldset class="filtro-grupo">
+    <legend>
+  <span>MODELO</span>
+  <button
+    type="button"
+    class="limpar-grupo"
+    data-limpar-grupo="modelo"
+    aria-label="Limpar filtro de modelo"
+  >
+    Limpar ×
+  </button>
+</legend>
+
+    <label>
+      <input type="checkbox" name="modelo" value="clean">
+      Clean
+    </label>
+
+    <label>
+      <input type="checkbox" name="modelo" value="gatinho">
+      Gatinho
+    </label>
+
+    <label>
+      <input type="checkbox" name="modelo" value="ursinhos-loct">
+      Ursinhos LOCT — Em breve
+    </label>
+
+    <label>
+      <input type="checkbox" name="modelo" value="ursinhos-coloridos">
+      Ursinhos coloridos — Em breve
+    </label>
+  </fieldset>
+
+  <fieldset class="filtro-grupo">
+    <legend>
+  <span>COLEÇÃO</span>
+  <button
+    type="button"
+    class="limpar-grupo"
+    data-limpar-grupo="colecao"
+    aria-label="Limpar filtro de coleção"
+  >
+    Limpar ×
+  </button>
+</legend>
+
+    <label>
+      <input type="checkbox" name="colecao" value="marca">
+      A beleza da marca
+    </label>
+
+    <label>
+      <input type="checkbox" name="colecao" value="discreto">
+      Discretos e seguros
+    </label>
+  </fieldset>
+
+  <fieldset class="filtro-grupo">
+    <legend>
+  <span>DISPONIBILIDADE</span>
+  <button
+    type="button"
+    class="limpar-grupo"
+    data-limpar-grupo="disponibilidade"
+    aria-label="Limpar filtro de disponibilidade"
+  >
+    Limpar ×
+  </button>
+</legend>
+
+    <label>
+      <input type="checkbox" name="disponibilidade" value="disponivel">
+      Disponíveis no lançamento
+    </label>
+
+    <label>
+      <input type="checkbox" name="disponibilidade" value="embreve">
+      Em breve
+    </label>
+  </fieldset>
+
+  <button type="button" id="aplicar-filtros-menu">
+  Filtrar →
+</button>
+
+</div>
+
+  </div>
+</aside>
+
    <section class="shop section" id="loja">
     <div class="section-heading">
      <div>
@@ -125,7 +280,7 @@
       </h2>
      </div>
      <p>
-      Explore as duas cole&ccedil;&otilde;es da LOCT: a identidade premium da marca ou acess&oacute;rios discretos para o dia a dia. Produtos em desenvolvimento.
+      Explore as duas coleções da LOCT: a identidade premium da marca ou acessórios discretos para o dia a dia. Produtos em desenvolvimento.
      </p>
     </div>
     <div aria-label="Filtrar produtos" class="filters" role="group">
@@ -149,20 +304,20 @@
       </div>
       <div class="item-meta">
        <span>
-        LOCT &middot; A BELEZA DA MARCA
+        LOCT · A BELEZA DA MARCA
        </span>
        <h3>
         LOCT Basic
        </h3>
        <p>
-        Preto fosco &middot; Conex&atilde;o Bluetooth planejada
+        Preto fosco · Conexão Bluetooth planejada
        </p>
        <div class="item-bottom">
         <strong>
-         Pre&ccedil;o a definir
+         Preço a definir
         </strong>
         <button class="details" data-product="basic">
-         Ver detalhes &nearrow;
+         Ver detalhes ↗
         </button>
        </div>
       </div>
@@ -176,20 +331,20 @@
       </div>
       <div class="item-meta">
        <span>
-        LOCT &middot; A BELEZA DA MARCA
+        LOCT · A BELEZA DA MARCA
        </span>
        <h3>
         LOCT Prime
        </h3>
        <p>
-        Branco &middot; GPS e conectividade m&oacute;vel planejados
+        Branco · GPS e conectividade móvel planejados
        </p>
        <div class="item-bottom">
         <strong>
-         Pre&ccedil;o a definir
+         Preço a definir
         </strong>
         <button class="details" data-product="prime">
-         Ver detalhes &nearrow;
+         Ver detalhes ↗
         </button>
        </div>
       </div>
@@ -203,47 +358,47 @@
       </div>
       <div class="item-meta">
        <span>
-        LOCT &middot; A BELEZA DA MARCA
+        LOCT · A BELEZA DA MARCA
        </span>
        <h3>
         LOCT Gov
        </h3>
        <p>
-        Grafite &middot; Conceito para projetos institucionais
+        Grafite · Conceito para projetos institucionais
        </p>
        <div class="item-bottom">
         <strong>
          Disponibilidade a definir
         </strong>
         <button class="details" data-product="gov">
-         Ver detalhes &nearrow;
+         Ver detalhes ↗
         </button>
        </div>
       </div>
      </article>
-     <article class="item" data-category="marca" data-name="ursinhos loct logo pelucia preto branco rosa la&ccedil;o premium">
+     <article class="item" data-category="marca" data-name="ursinhos loct logo pelucia preto branco rosa laço premium">
       <div class="item-photo">
        <span class="tag">
         EM DESENVOLVIMENTO
        </span>
-       <img alt="Tr&ecirc;s ursinhos de pel&uacute;cia com logo LOCT: branco com la&ccedil;o rosa, preto e preto e branco" loading="lazy" src="assets/ursinhos-loct.webp"/>
+       <img alt="Três ursinhos de pelúcia com logo LOCT: branco com laço rosa, preto e preto e branco" loading="lazy" src="assets/ursinhos-loct.webp"/>
       </div>
       <div class="item-meta">
        <span>
-        LOCT &middot; A BELEZA DA MARCA
+        LOCT · A BELEZA DA MARCA
        </span>
        <h3>
         Ursinhos LOCT
        </h3>
        <p>
-        Pel&uacute;cias exclusivas com o escudo e a estrela da marca
+        Pelúcias exclusivas com o escudo e a estrela da marca
        </p>
        <div class="item-bottom">
         <strong>
-         Pre&ccedil;o a definir
+         Preço a definir
         </strong>
         <button class="details" data-product="ursinhosLoct">
-         Ver detalhes &nearrow;
+         Ver detalhes ↗
         </button>
        </div>
       </div>
@@ -251,26 +406,26 @@
      <article class="item" data-category="discreto" data-name="ursinhos coloridos azul rosa claro rosa pink cinza marrom branco bege pelucia personagens">
       <div class="item-photo">
        <span class="tag">
-        CONCEITO DE ACESS&Oacute;RIO
+        CONCEITO DE ACESSÓRIO
        </span>
-       <img alt="Ursinhos coloridos de pel&uacute;cia com la&ccedil;o, sem a logo LOCT" loading="lazy" src="assets/ursinhos.webp"/>
+       <img alt="Ursinhos coloridos de pelúcia com laço, sem a logo LOCT" loading="lazy" src="assets/ursinhos.webp"/>
       </div>
       <div class="item-meta">
        <span>
-        LOCT &middot; DISCRETO E SEGURO
+        LOCT · DISCRETO E SEGURO
        </span>
        <h3>
         Ursinhos Coloridos
        </h3>
        <p>
-        Modelos de pel&uacute;cia que parecem acess&oacute;rios comuns
+        Modelos de pelúcia que parecem acessórios comuns
        </p>
        <div class="item-bottom">
         <strong>
-         Pre&ccedil;o a definir
+         Preço a definir
         </strong>
         <button class="details" data-product="ursinhos">
-         Ver detalhes &nearrow;
+         Ver detalhes ↗
         </button>
        </div>
       </div>
@@ -278,33 +433,33 @@
      <article class="item" data-category="discreto" data-name="gatinho preto pelucia personagem">
       <div class="item-photo">
        <span class="tag">
-        CONCEITO DE ACESS&Oacute;RIO
+        CONCEITO DE ACESSÓRIO
        </span>
-       <img alt="Gatinho preto de pel&uacute;cia" loading="lazy" src="assets/gatinho.webp"/>
+       <img alt="Gatinho preto de pelúcia" loading="lazy" src="assets/gatinho.webp"/>
       </div>
       <div class="item-meta">
        <span>
-        LOCT &middot; DISCRETO E SEGURO
+        LOCT · DISCRETO E SEGURO
        </span>
        <h3>
         Gatinho Preto
        </h3>
        <p>
-        Um acess&oacute;rio discreto com personalidade
+        Um acessório discreto com personalidade
        </p>
        <div class="item-bottom">
         <strong>
-         Pre&ccedil;o a definir
+         Preço a definir
         </strong>
         <button class="details" data-product="gatinho">
-         Ver detalhes &nearrow;
+         Ver detalhes ↗
         </button>
        </div>
       </div>
      </article>
     </div>
     <p class="fine">
-     * Imagens conceituais. Nenhum produto est&aacute; dispon&iacute;vel para compra nesta vers&atilde;o da loja.
+     * Imagens conceituais. Nenhum produto está disponível para compra nesta versão da loja.
     </p>
     <p class="no-results" hidden="" id="no-results">
      Nenhum modelo encontrado. Tente outro termo.
@@ -316,7 +471,7 @@
     </div>
     <div class="collection-copy">
      <span class="eyebrow">
-      COLE&Ccedil;&Atilde;O 01
+      COLEÇÃO 01
      </span>
      <h2>
       A beleza
@@ -324,20 +479,20 @@
       da marca.
      </h2>
      <p>
-      Chaveiros minimalistas e ursinhos com o escudo e a estrela LOCT. Uma cole&ccedil;&atilde;o de acabamento sofisticado, em que cada detalhe expressa a beleza da marca.
+      Chaveiros minimalistas e ursinhos com o escudo e a estrela LOCT. Uma coleção de acabamento sofisticado, em que cada detalhe expressa a beleza da marca.
      </p>
      <a class="text-link" data-jump-filter="marca" href="#loja">
-      Ver cole&ccedil;&atilde;o &nearrow;
+      Ver coleção ↗
      </a>
     </div>
    </section>
    <section class="collection reverse" id="discretos">
     <div class="collection-image">
-     <img alt="Ursinhos coloridos sem logo LOCT &mdash; cole&ccedil;&atilde;o Discretos e seguros" src="assets/ursinhos.webp"/>
+     <img alt="Ursinhos coloridos sem logo LOCT — coleção Discretos e seguros" src="assets/ursinhos.webp"/>
     </div>
     <div class="collection-copy">
      <span class="eyebrow">
-      COLE&Ccedil;&Atilde;O 02
+      COLEÇÃO 02
      </span>
      <h2>
       Discretos
@@ -345,33 +500,11 @@
       e seguros.
      </h2>
      <p>
-      Ursinhos coloridos e um gatinho de pel&uacute;cia com apar&ecirc;ncia de acess&oacute;rios comuns. Design delicado e discreto para acompanhar sua rotina.
+      Ursinhos coloridos e um gatinho de pelúcia com aparência de acessórios comuns. Design delicado e discreto para acompanhar sua rotina.
      </p>
      <a class="text-link" data-jump-filter="discreto" href="#loja">
-      Ver cole&ccedil;&atilde;o &nearrow;
+      Ver coleção ↗
      </a>
-    </div>
-   </section>
-   <section class="technology" id="tecnologia">
-    <div class="technology-inner">
-     <div>
-      <span class="eyebrow">
-       TECNOLOGIA LOCT
-      </span>
-      <h2>
-       Independ&ecirc;ncia,
-       <br/>
-       controle e seguran&ccedil;a.
-      </h2>
-     </div>
-     <div>
-      <p>
-       O LOCT combina um m&oacute;dulo f&iacute;sico de emerg&ecirc;ncia com um software de localiza&ccedil;&atilde;o em tempo real, compartilhada com pessoas de confian&ccedil;a. O objetivo &eacute; conectar a pessoa &agrave; sua rede de confian&ccedil;a para compartilhar sua localiza&ccedil;&atilde;o e emitir pedidos de ajuda de forma pr&aacute;tica e discreta.
-      </p>
-      <p class="tech-note">
-       A plataforma web de alertas j&aacute; possui um prot&oacute;tipo funcional. A integra&ccedil;&atilde;o com o m&oacute;dulo f&iacute;sico, o GPS em tempo real e as notifica&ccedil;&otilde;es em segundo plano ainda est&atilde;o em desenvolvimento e testes.
-      </p>
-     </div>
     </div>
    </section>
    <section class="institutional">
@@ -379,13 +512,13 @@
      LOCT GOV
     </span>
     <h2>
-     Prote&ccedil;&atilde;o tamb&eacute;m &eacute; acesso.
+     Proteção também é acesso.
     </h2>
     <p>
-     Estudamos parcerias com institui&ccedil;&otilde;es de ensino e &oacute;rg&atilde;os p&uacute;blicos para ampliar o acesso &agrave; tecnologia de seguran&ccedil;a pessoal.
+     Estudamos parcerias com instituições de ensino e órgãos públicos para ampliar o acesso à tecnologia de segurança pessoal.
     </p>
     <span class="institutional-label">
-     Programa institucional em planejamento &middot; Sem parcerias firmadas
+     Programa institucional em planejamento · Sem parcerias firmadas
     </span>
    </section>
   </main>
@@ -401,7 +534,7 @@
      </span>
     </a>
     <p>
-     Design que acompanha. Seguran&ccedil;a que conecta.
+     Design que acompanha. Segurança que conecta.
     </p>
    </div>
    <div class="footer-links">
@@ -420,13 +553,13 @@
    </div>
    <div class="footer-bottom">
     <span>
-     &copy;
+     ©
      <span id="year">
      </span>
-     LOCT &middot; Projeto acad&ecirc;mico ISBET
+     LOCT
     </span>
     <span>
-     Loja conceitual &middot; Vendas indispon&iacute;veis
+     Loja conceitual · Vendas indisponíveis
     </span>
    </div>
   </footer>
@@ -446,10 +579,10 @@
      ◇
     </div>
     <h3>
-     Sua sacola est&aacute; vazia.
+     Sua sacola está vazia.
     </h3>
     <p>
-     Os produtos LOCT ainda est&atilde;o em desenvolvimento. As compras ser&atilde;o habilitadas quando os modelos e pre&ccedil;os estiverem definidos.
+     Os produtos LOCT ainda estão em desenvolvimento. As compras serão habilitadas quando os modelos e preços estiverem definidos.
     </p>
     <button class="button button-dark" id="continue-shopping">
      Explorar modelos
@@ -463,14 +596,14 @@
    <img alt="" id="dialog-image"/>
    <div class="dialog-info">
     <span class="eyebrow">
-     LOCT &middot; PR&Eacute;VIA DE PRODUTO
+     LOCT · PRÉVIA DE PRODUTO
     </span>
     <h2 id="dialog-name">
     </h2>
     <p id="dialog-description">
     </p>
     <div class="dialog-status">
-     ◌ Em desenvolvimento &middot; Pre&ccedil;o a definir
+     ◌ Em desenvolvimento · Preço a definir
     </div>
     <button class="button button-dark" id="dialog-shop">
      Voltar aos produtos
